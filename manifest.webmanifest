@@ -1,6 +1,6 @@
 {
-  "name": "Somos AnimaSom — Gestão de Orçamentos",
-  "short_name": "AnimaSom",
+  "name": "Orçamentos",
+  "short_name": "Orçamentos",
   "description": "Orçamentos de eventos: clientes, confirmados, não confirmados, backups e PDF.",
   "lang": "pt",
   "start_url": "./",

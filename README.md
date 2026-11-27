@@ -1,4 +1,4 @@
-# Somos AnimaSom — Gestão de Orçamentos
+# Orçamentos — Somos AnimaSom
 
 Aplicação de gestão de propostas de orçamento: clientes, confirmados, não confirmados,
 backups, download em PDF e versão instalável no telemóvel (PWA).
