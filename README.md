@@ -1,21 +1,23 @@
 # Orçamentos — Somos AnimaSom
 
-Aplicação de gestão de propostas de orçamento: clientes, confirmados, não confirmados,
-backups, download em PDF e versão instalável no telemóvel (PWA).
+Aplicação de orçamentos de eventos (clientes, confirmados, não confirmados, backups e PDF),
+otimizada para telemovel Android e iPhone e instalável como app (PWA).
 
 ## Publicar no GitHub Pages
-1. Crie um repositório no GitHub e carregue o conteúdo deste ZIP (ficheiros na raiz do repositório).
-2. Em Settings → Pages, escolha a branch principal e a pasta raiz (/root) como origem.
-3. A aplicação fica disponível em https://<utilizador>.github.io/<repositorio>/.
+1. Crie um repositório novo no GitHub e envie TODO o conteúdo deste ZIP para a raiz do repositório
+   (index.html deve ficar na raiz, não dentro de uma pasta).
+2. No repositório: Settings → Pages → Build and deployment → Source: "Deploy from a branch".
+3. Branch: `main` (ou `master`), pasta `/ (root)` → Save.
+4. Aguarde ~1 minuto: o site fica em `https://<utilizador>.github.io/<repositorio>/`.
 
-Os dados e o login continuam no servidor da aplicação (API OpenKBS), pelo que o site
-funciona em qualquer alojamento estático, incluindo GitHub Pages.
+Nota: os dados (orçamentos, backups, palavra-passe) ficam no servidor da aplicação
+(https://d1kczpr9kfzpg4.cloudfront.net). A cópia no GitHub Pages usa o mesmo servidor,
+por isso os dados são partilhados entre as duas versões.
 
-## Instalar no telemóvel (PWA)
-No telemóvel, use "Adicionar ao ecrã principal" (Android/Chrome) ou
-Partilhar → "Adicionar ao ecrã principal" (iPhone/Safari).
-Fica com ícone próprio (euro dourado), nome "Orçamentos", abre em ecrã inteiro
-e funciona offline (sincroniza ao voltar a ligação).
+## Instalar no telemovel
+- Android (Chrome): abra o site → menu ⋮ → "Adicionar ao ecrã principal" / "Instalar app".
+- iPhone (Safari): abra o site → botão Partilhar → "Adicionar ao ecrã principal".
+O nome instalado é "Orçamentos". Funciona também offline depois de aberto uma vez.
 
 ## Acesso
-Utilizador: animasom · Palavra-passe: animasom
+Utilizador: animasom · Palavra-passe: animasom (alterável em Definições).

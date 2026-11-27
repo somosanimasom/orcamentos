@@ -34,6 +34,8 @@ const I = {
   bank: '<line x1="3" y1="22" x2="21" y2="22"/><line x1="6" y1="18" x2="6" y2="11"/><line x1="10" y1="18" x2="10" y2="11"/><line x1="14" y1="18" x2="14" y2="11"/><line x1="18" y1="18" x2="18" y2="11"/><polygon points="12 2 20 7 4 7"/>',
   phone: '<rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/>',
   inbox: '<polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/>',
+  settings: '<path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/>',
+  lock: '<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
 };
 const ic = (name, cls = '') => `<svg class="ic ${cls}" viewBox="0 0 24 24">${I[name]}</svg>`;
 
@@ -150,6 +152,7 @@ const NAV = [
   { view: 'confirmados', icon: 'checkCircle', label: 'Confirmados' },
   { view: 'nao_confirmados', icon: 'xCircle', label: 'Não confirmados' },
   { view: 'backups', icon: 'archive', label: 'Backups' },
+  { view: 'definicoes', icon: 'settings', label: 'Definições' },
 ];
 
 function renderNav() {
@@ -157,13 +160,15 @@ function renderNav() {
     clientes: state.quotes.length,
     confirmados: state.quotes.filter((q) => q.status === 'confirmado').length,
     nao_confirmados: state.quotes.filter((q) => q.status === 'nao_confirmado').length,
-    backups: null,
   };
-  $('#nav').querySelectorAll('.nav-item').forEach((btn) => {
-    const item = NAV.find((n) => n.view === btn.dataset.view);
-    btn.classList.toggle('active', state.view === item.view || (state.view === 'editor' && item.view === 'clientes'));
-    btn.innerHTML = ic(item.icon) + `<span>${item.label}</span>` + (counts[item.view] != null ? `<span class="count">${counts[item.view]}</span>` : '');
-  });
+  const btn = (item) => {
+    const active = state.view === item.view || (state.view === 'editor' && item.view === 'clientes');
+    const count = counts[item.view];
+    return `<button class="nav-item ${active ? 'active' : ''}" data-view="${item.view}">${ic(item.icon)}<span>${item.label}</span>${count != null ? `<span class="count">${count}</span>` : ''}</button>`;
+  };
+  $('#nav').innerHTML =
+    '<div class="nav-title">Documentos</div>' + NAV.slice(0, 3).map(btn).join('') +
+    '<div class="nav-title">Sistema</div>' + NAV.slice(3).map(btn).join('');
 }
 $('#nav').addEventListener('click', (e) => {
   const btn = e.target.closest('.nav-item');
@@ -179,6 +184,7 @@ function render() {
   const main = $('#main');
   if (state.view === 'editor') main.innerHTML = editorHTML();
   else if (state.view === 'backups') { main.innerHTML = backupsHTML(); loadBackups(); }
+  else if (state.view === 'definicoes') main.innerHTML = settingsHTML();
   else main.innerHTML = listHTML();
   if (state.view === 'editor') { bindEditor(); scalePreview(); }
   if (state.view === 'backups') updateInstallCard();
@@ -443,10 +449,11 @@ function collectForm() {
 function scalePreview() {
   const stage = $('#doc-stage'), scale = $('#doc-scale');
   if (!stage || !scale) return;
-  const s = (stage.clientWidth - 44) / 794;
+  const pad = parseFloat(getComputedStyle(stage).paddingLeft) * 2;
+  const s = (stage.clientWidth - pad) / 794;
   scale.style.transform = `scale(${s})`;
   scale.style.width = '794px';
-  stage.style.height = (2262 * s + 44) + 'px';
+  stage.style.height = (2262 * s + pad) + 'px';
 }
 window.addEventListener('resize', scalePreview);
 
@@ -488,6 +495,31 @@ async function downloadPDF(d) {
     root.classList.remove('on');
     root.innerHTML = '';
   }
+}
+
+/* ---------- Definições ---------- */
+function settingsHTML() {
+  return `
+    <div class="topbar">
+      <div><h2>Definições</h2><div class="crumb">Segurança e acesso ao painel</div></div>
+    </div>
+    <div class="backup-grid">
+      <div class="bcard">
+        <h3>${ic('lock')} Alterar palavra-passe</h3>
+        <p class="desc">A nova palavra-passe passa a ser pedida em todos os dispositivos no próximo início de sessão. Guarde-a num local seguro: sem ela não é possível entrar no painel.</p>
+        <div class="field"><label>Palavra-passe atual</label><input type="password" id="p-current" autocomplete="current-password"></div>
+        <div class="field"><label>Nova palavra-passe (mín. 6 caracteres)</label><input type="password" id="p-new" autocomplete="new-password"></div>
+        <div class="field"><label>Confirmar nova palavra-passe</label><input type="password" id="p-confirm" autocomplete="new-password"></div>
+        <div class="actions" style="margin-top:16px">
+          <button class="btn btn-gold" data-act="change-pass">${ic('save')} Guardar nova palavra-passe</button>
+        </div>
+      </div>
+      <div class="bcard">
+        <h3>${ic('settings')} Acesso ao painel</h3>
+        <p class="desc">Utilizador de entrada: <b>animasom</b> (fixo). A palavra-passe é guardada no servidor de forma cifrada (hash), nunca em texto simples.</p>
+        <p class="desc" style="margin-bottom:0">As sessões abertas continuam válidas até expirar o tempo de sessão (12 horas); a nova palavra-passe aplica-se aos próximos inícios de sessão.</p>
+      </div>
+    </div>`;
 }
 
 /* ---------- Backups ---------- */
@@ -717,6 +749,21 @@ $('#main').addEventListener('click', async (e) => {
         await makeZip();
         btn.disabled = false;
         break;
+
+      case 'change-pass': {
+        const current = $('#p-current').value;
+        const next = $('#p-new').value;
+        const confirm = $('#p-confirm').value;
+        if (!current || !next || !confirm) { toast('Preencha os três campos.', 'err'); break; }
+        if (next.length < 6) { toast('A nova palavra-passe deve ter pelo menos 6 caracteres.', 'err'); break; }
+        if (next !== confirm) { toast('A confirmação não coincide com a nova palavra-passe.', 'err'); break; }
+        btn.disabled = true;
+        await api('password_change', { current, next });
+        $('#p-current').value = $('#p-new').value = $('#p-confirm').value = '';
+        toast('Palavra-passe alterada com sucesso.', 'ok');
+        btn.disabled = false;
+        break;
+      }
 
       case 'install':
         if (deferredPrompt) {
