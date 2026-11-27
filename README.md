@@ -14,8 +14,8 @@ funciona em qualquer alojamento estático, incluindo GitHub Pages.
 ## Instalar no telemóvel (PWA)
 No telemóvel, use "Adicionar ao ecrã principal" (Android/Chrome) ou
 Partilhar → "Adicionar ao ecrã principal" (iPhone/Safari).
-Fica com ícone próprio, abre em ecrã inteiro e funciona offline
-(sincroniza ao voltar a ligação).
+Fica com ícone próprio (euro dourado), nome "Orçamentos", abre em ecrã inteiro
+e funciona offline (sincroniza ao voltar a ligação).
 
 ## Acesso
 Utilizador: animasom · Palavra-passe: animasom
