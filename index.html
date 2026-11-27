@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AnimaSom · Gestão de Orçamentos</title>
+  <link rel="icon" type="image/png" href="assets/logo.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#0e1a2e">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="AnimaSom">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/app.css">
+  <script src="https://cdn.jsdelivr.net/npm/html2pdf.js@0.10.2/dist/html2pdf.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+</head>
+<body>
+
+  <!-- Login -->
+  <div id="login-screen">
+    <form class="login-card" id="login-form" autocomplete="on">
+      <img src="assets/logo.png" alt="Somos AnimaSom">
+      <h1>Somos <em>AnimaSom</em></h1>
+      <p class="sub">Gestão de Orçamentos</p>
+      <label for="login-user">Utilizador</label>
+      <input id="login-user" name="username" autocomplete="username" required>
+      <label for="login-pass">Palavra-passe</label>
+      <input id="login-pass" name="password" type="password" autocomplete="current-password" required>
+      <button class="btn btn-gold" type="submit" id="login-btn">Entrar</button>
+      <div class="login-error" id="login-error"></div>
+    </form>
+  </div>
+
+  <!-- App -->
+  <div id="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <img src="assets/logo.png" alt="">
+        <div>
+          <div class="t">Somos <em>AnimaSom</em></div>
+          <div class="s">Orçamentos</div>
+        </div>
+      </div>
+      <nav class="nav" id="nav">
+        <div class="nav-title">Documentos</div>
+        <button class="nav-item" data-view="clientes"></button>
+        <button class="nav-item" data-view="confirmados"></button>
+        <button class="nav-item" data-view="nao_confirmados"></button>
+        <div class="nav-title">Sistema</div>
+        <button class="nav-item" data-view="backups"></button>
+      </nav>
+      <div class="sidebar-foot">
+        <div class="avatar">A</div>
+        <div>
+          <div class="who">animasom</div>
+          <div class="role">Administrador</div>
+        </div>
+        <button class="icon-btn" id="logout-btn" title="Sair"></button>
+      </div>
+    </aside>
+
+    <main class="main" id="main"></main>
+  </div>
+
+  <div id="toasts"></div>
+  <div id="modal-back">
+    <div class="modal">
+      <h3 id="modal-title"></h3>
+      <p id="modal-text"></p>
+      <div class="actions">
+        <button class="btn" id="modal-cancel">Cancelar</button>
+        <button class="btn btn-gold" id="modal-ok">Confirmar</button>
+      </div>
+    </div>
+  </div>
+  <div id="pdf-root"></div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
