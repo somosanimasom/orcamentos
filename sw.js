@@ -1,7 +1,7 @@
 /* Service worker — rede primeiro, cache como fallback (offline) */
-const CACHE = 'animasom-v2';
+const CACHE = 'animasom-v3';
 const CORE = [
-  './', 'index.html', 'css/app.css', 'js/app.js', 'manifest.webmanifest',
+  './', 'index.html', 'css/app.css?v=18', 'js/app.js?v=18', 'manifest.webmanifest',
   'assets/banner.png', 'assets/logo.png', 'assets/icon-192.png', 'assets/icon-512.png', 'assets/apple-touch-icon.png',
 ];
 
