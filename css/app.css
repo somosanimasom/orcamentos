@@ -44,6 +44,8 @@ svg.ic { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-wid
 #login-screen {
   position: fixed; inset: 0; z-index: 100;
   display: flex; align-items: center; justify-content: center;
+  padding: calc(18px + env(safe-area-inset-top)) 18px calc(18px + env(safe-area-inset-bottom));
+  overflow-y: auto;
   background:
     radial-gradient(900px 480px at 85% -10%, rgba(201, 162, 39, 0.16), transparent 60%),
     radial-gradient(700px 420px at -10% 110%, rgba(30, 48, 80, 0.9), transparent 65%),
@@ -51,8 +53,62 @@ svg.ic { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-wid
 }
 #login-screen::before {
   content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .5;
-  background-image: radial-gradient(rgba(255,255,255,0.045) 1px, transparent 1px);
-  background-size: 22px 22px;
+  background-image:
+    repeating-linear-gradient(to bottom, transparent 0 31px, rgba(255,255,255,0.05) 31px 32px),
+    linear-gradient(to right, transparent 0 72px, rgba(201,162,39,0.14) 72px 73px, transparent 73px);
+}
+.login-wrap {
+  position: relative; display: grid; grid-template-columns: minmax(0, 470px) 380px;
+  gap: 60px; align-items: center; margin: auto;
+}
+.login-show { display: flex; flex-direction: column; gap: 30px; }
+.show-doc {
+  width: 350px; background: #fff; color: #22304a; border-radius: 6px; padding: 20px 22px 16px;
+  transform: rotate(-2.5deg); font-size: 11px;
+  box-shadow: 0 24px 60px rgba(0,0,0,.5), 0 0 0 1px rgba(255,255,255,.08);
+  animation: rise .6s cubic-bezier(.2,.7,.3,1) both;
+}
+.sd-banner {
+  display: flex; justify-content: space-between; align-items: baseline;
+  background: var(--navy-900); color: #fff; margin: -20px -22px 14px; padding: 12px 16px;
+  border-radius: 6px 6px 0 0; font-family: var(--font-display); letter-spacing: .12em;
+}
+.sd-banner b { color: var(--gold-soft); letter-spacing: .22em; font-size: 12px; }
+.sd-meta { display: flex; gap: 8px; margin-bottom: 10px; }
+.sd-meta i { height: 6px; border-radius: 3px; background: #e6e9f0; }
+.sd-meta i:first-child { width: 90px; }
+.sd-meta i:last-child { width: 60px; }
+.sd-client { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 10px; margin-bottom: 12px; }
+.sd-client i { height: 6px; border-radius: 3px; background: #eef1f6; }
+.sd-bar { height: 8px; background: linear-gradient(90deg, var(--gold), var(--gold-soft)); border-radius: 2px; margin-bottom: 8px; }
+.sd-row { display: flex; justify-content: space-between; padding: 6px 2px; border-bottom: 1px dashed #d8dde6; font-weight: 600; }
+.sd-row b { font-variant-numeric: tabular-nums; color: var(--navy-800); }
+.sd-total {
+  display: flex; justify-content: space-between; margin-top: 10px;
+  background: var(--navy-900); color: #fff; padding: 8px 10px; border-radius: 4px;
+  font-family: var(--font-display); letter-spacing: .14em;
+}
+.sd-total b { color: var(--gold-soft); letter-spacing: 0; }
+.sd-foot { margin-top: 10px; color: #8b96a9; font-size: 9.5px; letter-spacing: .06em; text-align: center; }
+.show-copy h2 { font-family: var(--font-display); color: #eef1f6; font-size: 30px; line-height: 1.15; font-weight: 600; margin: 0 0 10px; }
+.show-copy h2 em { color: var(--gold-soft); font-style: normal; }
+.show-copy p { color: #9aa6bb; font-size: 14px; line-height: 1.6; margin: 0 0 16px; max-width: 400px; }
+.show-chips { display: flex; gap: 8px; flex-wrap: wrap; }
+.show-chips span {
+  font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--gold-soft); border: 1px solid rgba(201,162,39,.35); background: rgba(201,162,39,.08);
+  padding: 6px 10px; border-radius: 999px;
+}
+.login-seal {
+  width: 46px; height: 46px; margin: 0 auto 14px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-display); font-size: 24px; font-weight: 600; color: var(--gold-soft);
+  background: rgba(201,162,39,.12); border: 1px solid rgba(201,162,39,.45);
+  box-shadow: 0 0 0 5px rgba(201,162,39,.07);
+}
+@media (max-width: 980px) {
+  .login-wrap { grid-template-columns: minmax(0, 380px); gap: 0; justify-content: center; }
+  .login-show { display: none; }
 }
 .login-card {
   position: relative; width: 380px; max-width: calc(100vw - 40px);
@@ -311,7 +367,7 @@ table.doc-table tr.doc-total td.val { font-size: 15px; letter-spacing: 0; font-w
 .modal .actions { display: flex; justify-content: flex-end; gap: 10px; }
 
 /* ---------- PDF (visível durante a geração, para captura fiável) ---------- */
-#pdf-root { position: fixed; left: calc(50% - 397px); top: 0; width: 794px; z-index: 300; background: #fff; display: none; box-shadow: 0 0 60px rgba(0,0,0,.35); }
+#pdf-root { position: absolute; left: calc(50% - 397px); top: 0; width: 794px; z-index: 300; background: #fff; display: none; box-shadow: 0 0 60px rgba(0,0,0,.35); }
 #pdf-root.on { display: block; }
 #pdf-root .pdf-page + .pdf-page { margin-top: 0; }
 #pdf-root .pdf-page { page-break-after: always; }

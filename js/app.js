@@ -357,7 +357,8 @@ function editorHTML() {
       <input data-svc-label="${i}" value="${esc(s.label)}" title="Nome do serviço">
       <input class="valor" data-svc-valor="${i}" type="number" min="0" step="0.01" value="${Number(s.valor) || 0}" title="Valor em euros">
     </div>`).join('');
-  const payCheck = (key, label) => `<label class="check ${d.pagamentos[key] ? 'on' : ''}"><input type="checkbox" data-pay="${key}" ${d.pagamentos[key] ? 'checked' : ''}>${label}</label>`;
+  const pays = d.pagamentos || {};
+  const payCheck = (key, label) => `<label class="check ${pays[key] ? 'on' : ''}"><input type="checkbox" data-pay="${key}" ${pays[key] ? 'checked' : ''}>${label}</label>`;
 
   return `
     <div class="topbar">
@@ -474,26 +475,38 @@ function onEditorInput(e) {
 async function downloadPDF(d) {
   toast('A gerar PDF…');
   const root = $('#pdf-root');
+  const prevScroll = window.scrollY;
+  const prevOverflowX = document.documentElement.style.overflowX;
   root.innerHTML = docHTML(d);
   root.classList.add('on');
+  // O html2canvas captura elementos fixos em branco quando a página está rolada:
+  // o contentor é absolute no topo do documento e voltamos ao topo antes de capturar.
+  document.documentElement.style.overflowX = 'hidden';
+  window.scrollTo(0, 0);
   await document.fonts.ready;
   await new Promise((r) => setTimeout(r, 150));
   const name = `Orcamento-${d.numero || 'novo'}-${slug(d.cliente?.nome)}.pdf`;
   try {
-    await html2pdf().set({
-      margin: 0,
-      filename: name,
-      image: { type: 'jpeg', quality: 0.95 },
-      html2canvas: { scale: 2, useCORS: true, backgroundColor: '#ffffff', logging: false },
-      jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
-      pagebreak: { mode: ['css'] },
-    }).from(root).save();
+    // Captura página a página: o fatiamento multi-página do html2pdf gerava páginas em branco.
+    const { jsPDF } = window.jspdf;
+    const pdf = new jsPDF({ unit: 'mm', format: 'a4', orientation: 'portrait' });
+    const pages = root.querySelectorAll('.pdf-page');
+    for (let i = 0; i < pages.length; i++) {
+      const canvas = await html2canvas(pages[i], {
+        scale: 2, useCORS: true, backgroundColor: '#ffffff', logging: false, scrollX: 0, scrollY: 0,
+      });
+      if (i) pdf.addPage();
+      pdf.addImage(canvas.toDataURL('image/jpeg', 0.95), 'JPEG', 0, 0, 210, 297);
+    }
+    pdf.save(name);
     toast('PDF descarregado.', 'ok');
   } catch (err) {
     toast('Erro ao gerar PDF: ' + err.message, 'err');
   } finally {
     root.classList.remove('on');
     root.innerHTML = '';
+    document.documentElement.style.overflowX = prevOverflowX;
+    window.scrollTo(0, prevScroll);
   }
 }
 
